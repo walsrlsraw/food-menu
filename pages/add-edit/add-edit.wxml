@@ -1,0 +1,117 @@
+<scroll-view class="form-container" scroll-y="true">
+  <!-- 菜名 -->
+  <view class="form-section card">
+    <text class="form-label required">🍽️ 菜名</text>
+    <input
+      class="form-input"
+      placeholder="给这道美味起个名字吧~"
+      value="{{name}}"
+      bindinput="onNameInput"
+      maxlength="50"
+    />
+  </view>
+
+  <!-- 封面图 -->
+  <view class="form-section card">
+    <text class="form-label">📸 封面照</text>
+    <view class="cover-area" bindtap="onChooseCover">
+      <image
+        wx:if="{{coverTempPath || coverImg}}"
+        class="cover-preview"
+        src="{{coverTempPath || coverImg}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="cover-placeholder">
+        <text class="cover-icon">🍲</text>
+        <text class="cover-hint">拍张诱人的成品照吧</text>
+      </view>
+    </view>
+    <view wx:if="{{coverTempPath || coverImg}}" class="cover-actions">
+      <text class="cover-action-btn" bindtap="onChooseCover">🔄 换一张</text>
+      <text class="cover-action-btn remove" bindtap="onRemoveCover">🗑 移除</text>
+    </view>
+  </view>
+
+  <!-- 分类 -->
+  <view class="form-section card">
+    <text class="form-label required">📂 分类</text>
+    <view class="category-grid">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="category-check-item {{selectedCategories.indexOf(item) > -1 ? 'checked' : ''}}"
+        data-category="{{item}}"
+        bindtap="onCategoryToggle"
+      >
+        <view class="check-box">
+          <text wx:if="{{selectedCategories.indexOf(item) > -1}}" class="check-mark">✓</text>
+        </view>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 食材列表 -->
+  <view class="form-section card">
+    <text class="form-label">🛒 食材清单</text>
+    <view
+      wx:for="{{ingredients}}"
+      wx:key="index"
+      class="ingredient-row"
+    >
+      <view class="ingredient-inputs">
+        <input
+          class="ingredient-name-input"
+          placeholder="食材名"
+          value="{{item.name}}"
+          data-index="{{index}}"
+          bindinput="onIngredientNameInput"
+        />
+        <input
+          class="ingredient-amount-input"
+          placeholder="用量"
+          value="{{item.amount}}"
+          data-index="{{index}}"
+          bindinput="onIngredientAmountInput"
+        />
+      </view>
+      <view
+        wx:if="{{ingredients.length > 1}}"
+        class="ingredient-remove"
+        data-index="{{index}}"
+        bindtap="onRemoveIngredient"
+      >
+        <text>✕</text>
+      </view>
+    </view>
+    <view class="add-ingredient-btn" bindtap="onAddIngredient">
+      <text class="add-icon">＋</text>
+      <text>再加一样</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="form-section card">
+    <text class="form-label">💬 小贴士</text>
+    <textarea
+      class="form-textarea"
+      placeholder="分享你的独门秘诀、烹饪心得…"
+      value="{{remark}}"
+      bindinput="onRemarkInput"
+      maxlength="500"
+      auto-height
+    />
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section safe-bottom">
+    <button
+      class="btn-submit"
+      bindtap="onSubmit"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+    >
+      {{isEdit ? '💾 保存修改' : '✨ 收录菜谱'}}
+    </button>
+  </view>
+</scroll-view>

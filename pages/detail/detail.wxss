@@ -1,0 +1,154 @@
+/* Loading */
+.loading-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-left: 16rpx;
+}
+
+/* 封面大图 */
+.cover-img {
+  width: 100%;
+  background-color: var(--color-bg-warm);
+}
+
+/* 通用区块 */
+.section {
+  margin: 0 30rpx;
+}
+
+.name-section {
+  margin-top: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.recipe-name {
+  font-size: 42rpx;
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: 1rpx;
+}
+
+/* 分类标签 */
+.tags-section {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 30rpx;
+}
+
+/* 食材清单 */
+.ingredients-section {
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(180deg, #FFFBF7, var(--color-white));
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 16rpx;
+  padding-bottom: 14rpx;
+  border-bottom: 2rpx solid #FFF0E0;
+}
+
+.ingredient-item {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.ingredient-item + .ingredient-item {
+  border-top: 1rpx solid #FFF0E0;
+}
+
+.ingredient-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.ingredient-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.ingredient-amount {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-left: 20rpx;
+}
+
+/* 备注 */
+.remark-section {
+  padding: 24rpx;
+  margin-bottom: 120rpx;
+  border-radius: 16rpx;
+  background: linear-gradient(180deg, #FDFBF7, #FAF8F3);
+  border-left: 6rpx solid var(--color-primary-light);
+}
+
+.remark-content {
+  font-size: 28rpx;
+  color: var(--color-text);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+/* 管理员操作栏 */
+.admin-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20rpx);
+  display: flex;
+  padding: 16rpx 30rpx;
+  box-shadow: 0 -2rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.btn-edit {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--color-white);
+  background: linear-gradient(135deg, #F09845, var(--color-primary));
+  border-radius: 40rpx;
+  border: none;
+  text-align: center;
+  padding: 0;
+  box-shadow: 0 4rpx 12rpx rgba(232, 125, 62, 0.25);
+}
+
+.btn-edit:active {
+  opacity: 0.85;
+}
+
+.btn-delete {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--color-danger);
+  background-color: var(--color-white);
+  border: 2rpx solid #FFCDD2;
+  border-radius: 40rpx;
+  text-align: center;
+  padding: 0;
+  margin-left: 20rpx;
+}
+
+.btn-delete:active {
+  background-color: #FFF5F5;
+}

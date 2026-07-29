@@ -1,0 +1,177 @@
+/* ===== 顶部栏：分类 + 排序 ===== */
+.top-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg);
+  padding: 12rpx 0 16rpx;
+  position: relative;
+}
+
+/* 分类 Tab */
+.category-bar {
+  flex: 1;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.category-list {
+  display: inline-flex;
+  padding: 0 16rpx;
+}
+
+.category-item {
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 14rpx 28rpx;
+  margin: 0 6rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background-color: var(--color-white);
+  border-radius: 30rpx;
+  transition: all 0.2s;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.04);
+}
+
+.category-item.active {
+  color: var(--color-white);
+  background: linear-gradient(135deg, #F09845, var(--color-primary));
+  font-weight: 600;
+  box-shadow: 0 4rpx 14rpx rgba(232, 125, 62, 0.35);
+  transform: scale(1.04);
+}
+
+/* 渐变遮罩（指示左侧可滚动） */
+.category-fade {
+  width: 36rpx;
+  height: 56rpx;
+  flex-shrink: 0;
+  background: linear-gradient(to left, var(--color-bg), transparent);
+  margin-left: -2rpx;
+  pointer-events: none;
+}
+
+/* 排序按钮 */
+.sort-chip {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 12rpx 20rpx 12rpx 16rpx;
+  margin-right: 20rpx;
+  background-color: var(--color-white);
+  border-radius: 30rpx;
+  box-shadow: 0 1rpx 6rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.2s;
+}
+
+.sort-chip:active {
+  background-color: #FFF5EC;
+}
+
+.sort-icon {
+  font-size: 24rpx;
+  margin-right: 4rpx;
+}
+
+.sort-label {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* 菜谱列表 */
+.recipe-list {
+  padding: 12rpx 24rpx;
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  margin-left: 16rpx;
+}
+
+/* 空状态 */
+.empty-state .empty-sub {
+  font-size: 24rpx;
+  color: var(--color-text-light);
+  margin-top: 8rpx;
+}
+
+/* 菜谱卡片 */
+.recipe-card {
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+}
+
+.recipe-card-body {
+  display: flex;
+  align-items: center;
+  padding: 18rpx;
+}
+
+.recipe-thumb {
+  width: 170rpx;
+  height: 170rpx;
+  border-radius: 14rpx;
+  background-color: var(--color-bg-warm);
+  flex-shrink: 0;
+}
+
+.recipe-info {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+
+.recipe-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 10rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.recipe-time {
+  display: block;
+  font-size: 22rpx;
+  color: var(--color-text-light);
+  margin-top: 8rpx;
+}
+
+/* 悬浮按钮 */
+.fab {
+  position: fixed;
+  right: 36rpx;
+  bottom: 80rpx;
+  width: 104rpx;
+  height: 104rpx;
+  background: linear-gradient(135deg, #F5A450, var(--color-primary), var(--color-primary-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 28rpx rgba(232, 125, 62, 0.45);
+  z-index: 100;
+  transition: all 0.2s;
+}
+
+.fab:active {
+  transform: scale(0.92);
+  box-shadow: 0 4rpx 14rpx rgba(232, 125, 62, 0.3);
+}
+
+.fab-icon {
+  font-size: 50rpx;
+  color: #fff;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -2rpx;
+}

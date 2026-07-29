@@ -1,0 +1,28 @@
+const cloud = require('wx-server-sdk');
+cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
+const db = cloud.database();
+
+// ====== 管理员 OpenID 白名单 ======
+const ADMIN_OPENIDS = [
+  'osZ883cz3PuWEGyS5Acqf0uaMCL4',  // 替换为管理员1的 OpenID
+  'OPENID_2'   // 替换为管理员2的 OpenID
+];
+
+exports.main = async (event, context) => {
+  const wxContext = cloud.getWXContext();
+  const openid = wxContext.OPENID;
+
+  // 权限校验
+  if (!ADMIN_OPENIDS.includes(openid)) {
+    return { success: false, message: '无权限操作' };
+  }
+
+  try {
+    const { docId } = event;
+    await db.collection('recipes').doc(docId).remove();
+    return { success: true };
+  } catch (err) {
+    console.error('删除菜谱失败:', err);
+    return { success: false, message: err.message };
+  }
+};

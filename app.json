@@ -1,0 +1,16 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/add-edit/add-edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#E87D3E",
+    "navigationBarTitleText": "啸啸的专属饭桌",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF5EC"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

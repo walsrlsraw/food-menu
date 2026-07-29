@@ -1,0 +1,73 @@
+<!-- 分类 Tab + 排序 -->
+<view class="top-bar">
+  <scroll-view class="category-bar" scroll-x="true" enhanced show-scrollbar="{{false}}">
+    <view class="category-list">
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="category-item {{activeCategory === item ? 'active' : ''}}"
+        data-category="{{item}}"
+        bindtap="onCategoryTap"
+      >
+        {{item}}
+      </view>
+    </view>
+  </scroll-view>
+  <view class="category-fade"></view>
+  <view class="sort-chip" bindtap="onToggleSort">
+    <text class="sort-icon">{{sortOption.order === 'desc' ? '🕐' : '📅'}}</text>
+    <text class="sort-label">{{sortLabel}}</text>
+  </view>
+</view>
+
+<!-- 菜谱列表 -->
+<view class="recipe-list">
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-wrapper">
+    <loading></loading>
+    <text class="loading-text">正在唤醒味蕾…</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{recipes.length === 0}}" class="empty-state">
+    <text class="empty-icon">🍳</text>
+    <text class="empty-text">还没有菜谱哦~</text>
+    <text class="empty-sub">快来露一手吧！</text>
+  </view>
+
+  <!-- 列表 -->
+  <view wx:else>
+    <view
+      wx:for="{{recipes}}"
+      wx:key="_id"
+      class="recipe-card card"
+      data-id="{{item._id}}"
+      bindtap="goToDetail"
+    >
+      <view class="recipe-card-body">
+        <image
+          class="recipe-thumb"
+          src="{{item.coverImg || '/images/default-cover.png'}}"
+          mode="aspectFill"
+        />
+        <view class="recipe-info">
+          <text class="recipe-name">{{item.name}}</text>
+          <view class="recipe-tags">
+            <text
+              wx:for="{{item.category}}"
+              wx:key="*this"
+              wx:for-item="cat"
+              class="tag"
+            >{{cat}}</text>
+          </view>
+          <text wx:if="{{item.displayTime}}" class="recipe-time">{{item.displayTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 管理员：添加菜谱悬浮按钮 -->
+<view wx:if="{{isAdmin}}" class="fab" bindtap="goToAdd">
+  <text class="fab-icon">+</text>
+</view>

@@ -1,0 +1,276 @@
+/* 表单容器 */
+.form-container {
+  height: 100vh;
+  padding: 16rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.form-section {
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 14rpx;
+}
+
+.form-label.required::after {
+  content: ' *';
+  color: var(--color-danger);
+  font-size: 24rpx;
+}
+
+/* 输入框 */
+.form-input {
+  width: 100%;
+  height: 76rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 28rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  box-sizing: border-box;
+  line-height: 1.7;
+}
+
+/* ===== 封面图 ===== */
+.cover-area {
+  width: 100%;
+  height: 260rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
+  background-color: var(--color-bg);
+}
+
+.cover-preview {
+  width: 100%;
+  height: 100%;
+}
+
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx dashed var(--color-border);
+  border-radius: 14rpx;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #FFF9F2, #FFF0E4);
+}
+
+.cover-icon {
+  font-size: 52rpx;
+  margin-bottom: 12rpx;
+}
+
+.cover-hint {
+  font-size: 24rpx;
+  color: var(--color-text-secondary);
+}
+
+.cover-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 12rpx;
+}
+
+.cover-action-btn + .cover-action-btn {
+  margin-left: 48rpx;
+}
+
+.cover-action-btn {
+  font-size: 26rpx;
+  color: var(--color-primary);
+  padding: 6rpx 16rpx;
+}
+
+.cover-action-btn.remove {
+  color: var(--color-danger);
+}
+
+/* ===== 分类 ===== */
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -3rpx;
+}
+
+.category-grid .category-check-item {
+  width: calc(50% - 6rpx);
+  margin: 3rpx;
+  box-sizing: border-box;
+}
+
+.category-check-item {
+  display: flex;
+  align-items: center;
+  padding: 18rpx 16rpx;
+  background-color: #fff;
+  border-radius: 14rpx;
+  font-size: 26rpx;
+  color: var(--color-text-secondary);
+  border: 2rpx solid var(--color-border);
+  transition: all 0.2s ease;
+}
+
+.category-check-item.checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4rpx 16rpx rgba(232, 125, 62, 0.3);
+  transform: scale(1.02);
+}
+
+.check-box {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid var(--color-border);
+  border-radius: 10rpx;
+  margin-right: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+.category-check-item.checked .check-box {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.check-mark {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* ===== 食材列表 ===== */
+.ingredient-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.ingredient-inputs {
+  flex: 1;
+  display: flex;
+}
+
+.ingredient-name-input {
+  flex: 1;
+  height: 68rpx;
+  font-size: 26rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+  margin-right: 12rpx;
+}
+
+.ingredient-amount-input {
+  width: 190rpx;
+  height: 68rpx;
+  font-size: 26rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border-radius: 12rpx;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+}
+
+.ingredient-remove {
+  width: 52rpx;
+  height: 52rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12rpx;
+  color: var(--color-text-light);
+  font-size: 26rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.ingredient-remove:active {
+  color: #fff;
+  background: var(--color-danger);
+}
+
+.add-ingredient-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx;
+  margin-top: 4rpx;
+  font-size: 26rpx;
+  color: var(--color-primary);
+  border: 2rpx dashed var(--color-primary-light);
+  border-radius: 12rpx;
+  transition: all 0.15s;
+}
+
+.add-ingredient-btn:active {
+  background-color: var(--color-tag-bg);
+  border-color: var(--color-primary);
+}
+
+.add-icon {
+  font-size: 28rpx;
+  margin-right: 6rpx;
+  font-weight: 300;
+}
+
+/* ===== 提交按钮 ===== */
+.submit-section {
+  padding: 16rpx 0 32rpx;
+}
+
+.btn-submit {
+  width: 100%;
+  height: 86rpx;
+  line-height: 86rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #F09845, var(--color-primary), var(--color-primary-dark));
+  border-radius: 44rpx;
+  border: none;
+  text-align: center;
+  padding: 0;
+  letter-spacing: 2rpx;
+  box-shadow: 0 6rpx 20rpx rgba(232, 125, 62, 0.35);
+}
+
+.btn-submit:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-submit[disabled] {
+  opacity: 0.55;
+}

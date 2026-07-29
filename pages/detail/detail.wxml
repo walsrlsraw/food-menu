@@ -1,0 +1,61 @@
+<!-- Loading -->
+<view wx:if="{{loading}}" class="loading-wrapper">
+  <loading></loading>
+  <text class="loading-text">正在唤醒味蕾…</text>
+</view>
+
+<!-- 详情内容 -->
+<block wx:elif="{{recipe}}">
+  <!-- 封面大图 -->
+  <image
+    class="cover-img"
+    src="{{recipe.coverImg || '/images/default-cover.png'}}"
+    mode="widthFix"
+  />
+
+  <!-- 菜名 -->
+  <view class="section name-section">
+    <text class="recipe-name">{{recipe.name}}</text>
+  </view>
+
+  <!-- 分类标签 -->
+  <view wx:if="{{recipe.category && recipe.category.length > 0}}" class="section tags-section">
+    <text
+      wx:for="{{recipe.category}}"
+      wx:key="*this"
+      class="tag"
+    >{{item}}</text>
+  </view>
+
+  <!-- 食材清单 -->
+  <view wx:if="{{recipe.ingredients && recipe.ingredients.length > 0}}" class="section card ingredients-section">
+    <text class="section-title">🥬 食材清单</text>
+    <view
+      wx:for="{{recipe.ingredients}}"
+      wx:key="name"
+      class="ingredient-item"
+    >
+      <view class="ingredient-dot"></view>
+      <text class="ingredient-name">{{item.name}}</text>
+      <text wx:if="{{item.amount}}" class="ingredient-amount">{{item.amount}}</text>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view wx:if="{{recipe.remark}}" class="section card remark-section">
+    <text class="section-title">💬 小贴士</text>
+    <text class="remark-content">{{recipe.remark}}</text>
+  </view>
+</block>
+
+<!-- 空状态 -->
+<view wx:elif="{{!loading}}" class="empty-state">
+  <text class="empty-icon">😢</text>
+  <text class="empty-text">菜谱不见了</text>
+</view>
+
+<!-- 管理员操作栏 -->
+<view wx:if="{{isAdmin && recipe}}" class="admin-bar safe-bottom">
+  <button class="btn-edit" bindtap="onEdit">✏️ 编辑</button>
+  <button class="btn-delete" bindtap="onDelete">🗑 删除</button>
+</view>
